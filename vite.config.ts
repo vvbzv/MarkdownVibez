@@ -64,6 +64,7 @@ export default defineConfig(({ mode }) => {
         outDir: 'dist-single',
         emptyOutDir: true,
         target: 'es2022',
+        license: { fileName: 'licenses.md' },
       },
       test,
     };

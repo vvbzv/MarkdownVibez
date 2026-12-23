@@ -1,13 +1,14 @@
 {
   "name": "markdownvibez",
   "private": true,
+  "license": "MIT",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "build": "tsc --noEmit && vite build && vite build --mode single && node -e \"fs.copyFileSync('dist-single/index.html', 'MarkdownVibez.html')\"",
+    "build": "tsc --noEmit && vite build && vite build --mode single && node -e \"fs.copyFileSync('dist-single/index.html', 'MarkdownVibez.html'); fs.copyFileSync('dist-single/licenses.md', 'THIRD_PARTY_LICENSES.md')\"",
     "start": "vite preview --host localhost --port 4173 --strictPort"
   },
   "dependencies": {

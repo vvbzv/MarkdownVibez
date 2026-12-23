@@ -6,7 +6,7 @@ Updated 2026-12-23.
 
 A Markdown editor that runs in the browser and works offline. It edits a folder of notes on disk in place, or notes kept inside the browser where folders can't be opened, with an Obsidian-style editing experience. No backend, and no data leaves the machine.
 
-- Repo: https://github.com/vvbzv/MarkdownVibez (public, branch `main`)
+- Repo: https://github.com/vvbzv/MarkdownVibez (public, branch `main`, MIT license)
 - Download for users: https://github.com/vvbzv/MarkdownVibez/blob/main/MarkdownVibez.html, then **Download raw file**
 - Spec, with 73 user stories: `docs/spec.md`. It was written before Browser Notes and page width, so it doesn't cover them.
 - Terms: `GLOSSARY.md`. Use Note, Workspace, Browser Notes, Live Preview, Source Mode, Reading Mode, Wikilink, Embed, Backlink, Attachment.
@@ -20,7 +20,7 @@ A Markdown editor that runs in the browser and works offline. It edits a folder 
 | `npm run dev` | Dev server with live reload |
 | `npm run check` | Type check |
 | `npm test` | Unit tests (Vitest) |
-| `npm run build` | Type check, then build the installable app into `dist/` and the single HTML file into `dist-single/`, copied to `MarkdownVibez.html` |
+| `npm run build` | Type check, then build the installable app into `dist/` and the single HTML file into `dist-single/`, copied to `MarkdownVibez.html`. Also refreshes `THIRD_PARTY_LICENSES.md` |
 | `npm start` | Serves `dist/` at http://localhost:4173 |
 
 - The installable app needs `http://localhost` or HTTPS, so the browser can remember the folder and the app works offline after one visit.
@@ -61,7 +61,3 @@ A Markdown editor that runs in the browser and works offline. It edits a folder 
 - **Large folders:** every Note is read before the sidebar appears, so opening one can take a while.
 - **Browser Notes:** clearing the browser's site data deletes them. They don't sync with files on disk, and localhost and the single file may keep separate copies.
 - **Import** skips hidden files such as `.obsidian/`, never overwrites, and doesn't read .zip files: unzip an export first.
-
-## Open decisions for the user
-
-- **License:** the repo has none, so others have no clear permission to reuse the code. MIT is the usual choice.
