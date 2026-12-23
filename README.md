@@ -1,16 +1,19 @@
 # MarkdownVibez
 
-A Markdown editor in a single HTML file. It works offline, needs no install or account, and supports Obsidian-style notes.
+A Markdown editor that runs in your browser. It works offline, needs no install or account, and supports Obsidian-style notes.
+
+**Use it now: https://md.vvbz.dev**
 
 ![A note in Reading mode, with nested folders on the left and backlinks on the right](docs/screenshot.png)
 
 ## Start
 
-1. Open [`MarkdownVibez.html`](MarkdownVibez.html) on GitHub and click **Download raw file**.
-2. Open the downloaded file in desktop Chrome or Edge.
-3. Choose where your notes live:
+1. Open https://md.vvbz.dev in desktop Chrome or Edge. It works offline after the first visit, and you can install it from the address bar.
+2. Choose where your notes live:
    - **Open folder** edits a folder on your computer.
    - **Use browser notes** keeps notes inside the browser. Use it if your company blocks opening folders.
+
+**Prefer a file?** Open [`MarkdownVibez.html`](MarkdownVibez.html) on GitHub, click **Download raw file**, then open the downloaded file in Chrome or Edge.
 
 > [!WARNING]
 > Clearing the browser's site data deletes browser notes. Click the folder icon at the top right, then **Export .zip**, to back them up.
@@ -26,16 +29,16 @@ A Markdown editor in a single HTML file. It works offline, needs no install or a
 - **Your formatting stays:** saving leaves the text you didn't edit exactly as it was.
 - **Your look:** fonts, text size, page width, and light or dark theme.
 
-Your notes stay on your computer: the app has no server and no tracking. Images and links in a note that point to the web still load from the web.
+Your notes stay on your computer: the website only delivers the app, and the app never uploads notes or tracks you. Images and links in a note that point to the web still load from the web.
 
 ## Good to know
 
 - Safari, Firefox and phones aren't supported.
 - Deleting a note is permanent and skips the Trash.
 - Editing a table cell rewrites that table, which can drop column alignment such as `:---:`.
-- Browser notes don't sync with files on disk.
+- Browser notes don't sync with files on disk. The website and the downloaded file keep separate notes, so move them with **Export .zip** and **Import folder**.
 - Import never overwrites a note. It skips hidden files and can't read a `.zip`, so unzip an export first.
-- A disk folder has to be picked again each time you open the single file. The local app below remembers it.
+- A disk folder has to be picked again each time you open the single file. The website remembers it.
 
 ## Run it from source
 

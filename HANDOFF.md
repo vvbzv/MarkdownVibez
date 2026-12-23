@@ -7,6 +7,7 @@ Updated 2026-12-23.
 A Markdown editor that runs in the browser and works offline. It edits a folder of notes on disk in place, or notes kept inside the browser where folders can't be opened, with an Obsidian-style editing experience. No backend, and no data leaves the machine.
 
 - Repo: https://github.com/vvbzv/MarkdownVibez (public, branch `main`, MIT license)
+- Website: https://md.vvbz.dev, static files on Cloudflare Workers, set up in `cloudflare.config.ts`. A push to GitHub doesn't update it: run `npm run deploy`. `public/_headers` stops Cloudflare from adding its analytics script, which would break the "no tracking" promise.
 - Download for users: https://github.com/vvbzv/MarkdownVibez/blob/main/MarkdownVibez.html, then **Download raw file**
 - Spec, with 73 user stories: `docs/spec.md`. It was written before Browser Notes and page width, so it doesn't cover them.
 - Terms: `GLOSSARY.md`. Use Note, Workspace, Browser Notes, Live Preview, Source Mode, Reading Mode, Wikilink, Embed, Backlink, Attachment.
@@ -22,6 +23,7 @@ A Markdown editor that runs in the browser and works offline. It edits a folder 
 | `npm test` | Unit tests (Vitest) |
 | `npm run build` | Type check, then build the installable app into `dist/` and the single HTML file into `dist-single/`, copied to `MarkdownVibez.html`. Also refreshes `THIRD_PARTY_LICENSES.md` |
 | `npm start` | Serves `dist/` at http://localhost:4173 |
+| `npm run deploy` | Builds, then publishes `dist/` to https://md.vvbz.dev. Needs the `cf` CLI, signed in |
 
 - The installable app needs `http://localhost` or HTTPS, so the browser can remember the folder and the app works offline after one visit.
 - The single HTML file, `MarkdownVibez.html`, is committed so it can be downloaded from GitHub without building. Run `npm run build` before committing app changes, and commit it too. Each new version adds up to about 6 MB to the repo's history.

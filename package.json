@@ -9,7 +9,8 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build && vite build --mode single && node -e \"fs.copyFileSync('dist-single/index.html', 'MarkdownVibez.html'); fs.copyFileSync('dist-single/licenses.md', 'THIRD_PARTY_LICENSES.md')\"",
-    "start": "vite preview --host localhost --port 4173 --strictPort"
+    "start": "vite preview --host localhost --port 4173 --strictPort",
+    "deploy": "npm run build && cf deploy dist"
   },
   "dependencies": {
     "@atomic-editor/editor": "^0.6.2",

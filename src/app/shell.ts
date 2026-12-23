@@ -38,6 +38,8 @@ import { parentFolder, SidebarTree } from './tree';
 import { downloadBlob, transferDialog } from './transfer-dialog';
 
 const AUTOSAVE_DELAY_MS = 800;
+// Names the website when opened from one; the downloaded file and localhost use the app's name.
+const PRIVACY_NOTICE = `${location.protocol === 'https:' ? location.hostname : 'MarkdownVibez'} never receives or saves your notes. They stay on this computer.`;
 const MODE_LABELS: Record<EditorMode, string> = {
   live: 'Live Preview',
   source: 'Source',
@@ -215,6 +217,7 @@ export class AppShell {
     browserButton.addEventListener('click', () => void this.openBrowserNotes());
     card.append(
       el('div', { class: 'mv-transfer-actions' }, [button, browserButton]),
+      el('p', { class: 'mv-privacy' }, [PRIVACY_NOTICE]),
       el('p', { class: 'mv-field-hint' }, [
         'If your company blocks opening folders, browser notes keep everything inside this browser. You can import and export them.',
       ]),
@@ -435,7 +438,7 @@ export class AppShell {
       { collapsed: new Set(), filter: '', activePath: null },
     );
     this.tree = tree;
-    sidebar.append(tree.root);
+    sidebar.append(tree.root, el('p', { class: 'mv-privacy mv-sidebar-foot' }, [PRIVACY_NOTICE]));
     filterInput.addEventListener('input', () => tree.setFilter(filterInput.value));
 
     const toolbar = el('div', { class: 'mv-toolbar', role: 'toolbar', 'aria-label': 'Formatting' });

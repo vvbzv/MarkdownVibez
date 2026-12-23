@@ -15,14 +15,14 @@ function precachePlugin(): Plugin {
       outDir = config.build.outDir;
     },
     generateBundle(_options, bundle) {
-      files = Object.keys(bundle);
+      files = Object.keys(bundle).filter((name) => name !== 'index.html'); // cached as '/'
     },
     async writeBundle() {
       const swPath = join(outDir, 'sw.js');
       const source = await readFile(swPath, 'utf8');
       const urls = ['/', ...files.map((name) => `/${name}`), '/manifest.webmanifest', '/icon.svg', '/icon-maskable.svg'];
       const version = createHash('sha256').update(urls.join('\n')).digest('hex').slice(0, 12);
-      const placeholder = "const PRECACHE = ['/', '/index.html'];\nconst CACHE_NAME = 'markdownvibez-dev';";
+      const placeholder = "const PRECACHE = ['/'];\nconst CACHE_NAME = 'markdownvibez-dev';";
       if (!source.includes(placeholder)) throw new Error(`Precache placeholder not found in ${swPath}`);
       await writeFile(swPath, source.replace(placeholder, `const PRECACHE = ${JSON.stringify(urls)};\nconst CACHE_NAME = 'markdownvibez-${version}';`));
     },
