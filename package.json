@@ -7,7 +7,7 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "build": "tsc --noEmit && vite build && vite build --mode single",
+    "build": "tsc --noEmit && vite build && vite build --mode single && node -e \"fs.copyFileSync('dist-single/index.html', 'MarkdownVibez.html')\"",
     "start": "vite preview --host localhost --port 4173 --strictPort"
   },
   "dependencies": {

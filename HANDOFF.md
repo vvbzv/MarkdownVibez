@@ -18,11 +18,12 @@ A Markdown editor that runs in the browser and works offline. It edits a folder 
 | `npm run dev` | Dev server with live reload |
 | `npm run check` | Type check |
 | `npm test` | Unit tests (Vitest) |
-| `npm run build` | Type check, then build the installable app into `dist/` and the single HTML file into `dist-single/` |
+| `npm run build` | Type check, then build the installable app into `dist/` and the single HTML file into `dist-single/`, copied to `MarkdownVibez.html` |
 | `npm start` | Serves `dist/` at http://localhost:4173 |
 
 - The installable app needs `http://localhost` or HTTPS, so the browser can remember the folder and the app works offline after one visit.
-- The single HTML file, `dist-single/index.html`, opens by double-click. It asks for a disk folder on every launch and can't be installed. It does reopen Browser Notes by itself.
+- The single HTML file, `MarkdownVibez.html`, is committed so it can be downloaded from GitHub without building. Run `npm run build` before committing app changes, and commit it too.
+- It opens by double-click. It asks for a disk folder on every launch and can't be installed. It does reopen Browser Notes by itself.
 
 ## How it is built
 
