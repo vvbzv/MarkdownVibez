@@ -33,6 +33,7 @@ A Markdown editor that runs in the browser and works offline. It edits a folder 
 - **`src/core/`:** Workspace logic with no DOM: reading folders, saving, rename and move with link updates, search and backlinks. `transfer.ts` does import and .zip export. Tested through a fake folder.
 - **`src/markdown/`:** Obsidian syntax for the editor: callouts, math (KaTeX), Mermaid, tags, `%%comments%%`, footnotes, the properties block, embeds and the code-block Copy button. Tested by parsing Markdown.
 - **`src/app/`:** Interface: the shell, file tree, dialogs, settings (fonts, text size, page width, theme), saving the folder handle in IndexedDB, folder access in `fsa.ts`, Browser Notes in `browser-folder.ts`, and the import/export window in `transfer-dialog.ts`.
+- **Browser Notes storage:** keep it on IndexedDB. The browser's private file system (OPFS) failed in some browsers with `InvalidStateError`.
 - **Offline:** `public/sw.js`. At build time, `precachePlugin` in `vite.config.ts` writes every built file into its cache list and sets a new cache name.
 - **Design:** the "Refract" Hallmark theme. Tokens are in `src/styles/tokens.css`. `sloplint` reports 0 failures.
 
