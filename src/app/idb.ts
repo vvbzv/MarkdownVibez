@@ -2,6 +2,10 @@ const DB_NAME = 'markdownvibez';
 const STORE_NAME = 'handles';
 const HANDLE_KEY = 'workspace';
 
+/** Remembered in place of a folder handle when the workspace is the Browser Notes. */
+export const BROWSER_NOTES = 'browser-notes';
+export type RememberedWorkspace = FileSystemDirectoryHandle | typeof BROWSER_NOTES;
+
 function isDirectoryHandle(value: unknown): value is FileSystemDirectoryHandle {
   return (
     typeof value === 'object' &&
@@ -31,12 +35,12 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-export async function rememberWorkspace(handle: FileSystemDirectoryHandle): Promise<void> {
+export async function rememberWorkspace(workspace: RememberedWorkspace): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).put(handle, HANDLE_KEY);
+      tx.objectStore(STORE_NAME).put(workspace, HANDLE_KEY);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(new Error(`Could not remember workspace: ${tx.error?.message ?? 'unknown error'}`));
       tx.onabort = () => reject(new Error(`Remembering workspace was aborted: ${tx.error?.message ?? 'unknown error'}`));
@@ -46,15 +50,15 @@ export async function rememberWorkspace(handle: FileSystemDirectoryHandle): Prom
   }
 }
 
-export async function loadRememberedWorkspace(): Promise<FileSystemDirectoryHandle | null> {
+export async function loadRememberedWorkspace(): Promise<RememberedWorkspace | null> {
   const db = await openDb();
   try {
-    return await new Promise<FileSystemDirectoryHandle | null>((resolve, reject) => {
+    return await new Promise<RememberedWorkspace | null>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readonly');
       const request = tx.objectStore(STORE_NAME).get(HANDLE_KEY);
       request.onsuccess = () => {
         const value: unknown = request.result;
-        if (isDirectoryHandle(value)) resolve(value);
+        if (value === BROWSER_NOTES || isDirectoryHandle(value)) resolve(value);
         else resolve(null);
       };
       request.onerror = () => reject(new Error(`Could not read remembered workspace: ${request.error?.message ?? 'unknown error'}`));

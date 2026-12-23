@@ -30,7 +30,7 @@ A Markdown editor that runs in the browser and works offline. It edits a folder 
 - **Editor:** CodeMirror 6, using Atomic Editor's Live Preview, table and wikilink extensions without its React wrapper. `vite.config.ts` replaces React imports with an empty module. The Markdown text is the document, so saving writes only what the user changed.
 - **`src/core/`:** Workspace logic with no DOM: reading folders, saving, rename and move with link updates, search and backlinks. `transfer.ts` does import and .zip export. Tested through a fake folder.
 - **`src/markdown/`:** Obsidian syntax for the editor: callouts, math (KaTeX), Mermaid, tags, `%%comments%%`, footnotes, the properties block, embeds and the code-block Copy button. Tested by parsing Markdown.
-- **`src/app/`:** Interface: the shell, file tree, dialogs, settings (fonts, sizes, theme), saving the folder handle in IndexedDB, folder access and Browser Notes in `fsa.ts`, and the import/export window in `transfer-dialog.ts`.
+- **`src/app/`:** Interface: the shell, file tree, dialogs, settings (fonts, sizes, theme), saving the folder handle in IndexedDB, folder access in `fsa.ts`, Browser Notes in `browser-folder.ts`, and the import/export window in `transfer-dialog.ts`.
 - **Offline:** `public/sw.js`. At build time, `precachePlugin` in `vite.config.ts` writes every built file into its cache list and sets a new cache name.
 - **Design:** the "Refract" Hallmark theme. Tokens are in `src/styles/tokens.css`. `sloplint` reports 0 failures.
 

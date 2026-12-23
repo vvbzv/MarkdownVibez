@@ -20,13 +20,12 @@ import { el, icon } from './dom';
 import { createEditor, runToolbarAction, type EditorController, type ToolbarAction } from './editor';
 import {
   ensureWritePermission,
-  isBrowserFolder,
-  openBrowserFolder,
   pickDirectory,
   requestWritePermission,
   supportsDirectoryPicker,
 } from './fsa';
-import { forgetWorkspace, loadRememberedWorkspace, rememberWorkspace } from './idb';
+import { BrowserFolder, openBrowserFolder } from './browser-folder';
+import { BROWSER_NOTES, forgetWorkspace, loadRememberedWorkspace, rememberWorkspace, type RememberedWorkspace } from './idb';
 import {
   applySettings,
   loadSettings,
@@ -86,7 +85,7 @@ export class AppShell {
   private settings: Settings;
   private elements: AppElements | null = null;
   private workspace: WorkspaceApi | null = null;
-  private folder: FileSystemDirectoryHandle | null = null;
+  private folder: DirHandle | null = null;
   private tree: SidebarTree | null = null;
   private editor: EditorController | null = null;
   private current: OpenNoteState | null = null;
@@ -134,9 +133,11 @@ export class AppShell {
       return;
     }
     this.renderLoading();
-    let remembered: FileSystemDirectoryHandle | null = null;
+    let remembered: RememberedWorkspace | null;
+    let permission: 'granted' | 'prompt' | 'denied' = 'granted';
     try {
       remembered = await loadRememberedWorkspace();
+      if (remembered && remembered !== BROWSER_NOTES) permission = await ensureWritePermission(remembered);
     } catch (err) {
       this.renderEmpty(`Could not read the remembered workspace: ${(err as Error).message}`);
       return;
@@ -145,7 +146,10 @@ export class AppShell {
       this.renderEmpty();
       return;
     }
-    const permission = await ensureWritePermission(remembered);
+    if (remembered === BROWSER_NOTES) {
+      await this.openBrowserNotes();
+      return;
+    }
     if (permission === 'granted') {
       await this.mountWorkspace(remembered, { persist: false });
       return;
@@ -263,7 +267,7 @@ export class AppShell {
   }
 
   private async openBrowserNotes(): Promise<void> {
-    let handle: FileSystemDirectoryHandle;
+    let handle: BrowserFolder;
     try {
       handle = await openBrowserFolder();
     } catch (err) {
@@ -284,11 +288,11 @@ export class AppShell {
     await this.mountWorkspace(handle, { persist: false });
   }
 
-  private async mountWorkspace(handle: FileSystemDirectoryHandle, options: { persist: boolean }): Promise<void> {
+  private async mountWorkspace(handle: FileSystemDirectoryHandle | BrowserFolder, options: { persist: boolean }): Promise<void> {
     // Every note is read before the sidebar appears, which can take a while.
     this.renderLoading(`Reading "${handle.name}". A large folder can take a few minutes…`);
     try {
-      if (options.persist) await rememberWorkspace(handle);
+      if (options.persist) await rememberWorkspace(handle instanceof BrowserFolder ? BROWSER_NOTES : handle);
     } catch (err) {
       console.warn(`MarkdownVibez: ${(err as Error).message}`);
     }
@@ -296,7 +300,7 @@ export class AppShell {
       // FileSystemDirectoryHandle differs from DirHandle only in its iterator and writable typings.
       const dir = handle as unknown as DirHandle;
       this.workspace = await openWorkspace(dir);
-      this.folder = handle;
+      this.folder = dir;
     } catch (err) {
       this.renderEmpty(`Could not open "${handle.name}": ${(err as Error).message}`);
       return;
@@ -863,7 +867,7 @@ export class AppShell {
   private async openTransfer(): Promise<void> {
     if (!this.workspace || !this.folder) return;
     try {
-      const choice = await transferDialog(this.workspace.name, await isBrowserFolder(this.folder));
+      const choice = await transferDialog(this.workspace.name, this.folder instanceof BrowserFolder);
       if (!choice) return;
       await this.flushCurrent();
       if (choice.kind === 'import') {
@@ -877,7 +881,7 @@ export class AppShell {
       }
       if (choice.kind === 'export') {
         const date = new Date().toLocaleDateString('sv'); // sv: YYYY-MM-DD in local time
-        downloadBlob(await exportZip(this.folder as unknown as DirHandle), `${this.workspace.name} ${date}.zip`);
+        downloadBlob(await exportZip(this.folder), `${this.workspace.name} ${date}.zip`);
         return;
       }
       await forgetWorkspace();
@@ -891,9 +895,10 @@ export class AppShell {
   }
 
   private async importIntoWorkspace(files: TransferFile[]): Promise<void> {
+    if (!this.folder) return;
     const wanted = normalizeImport(files);
     try {
-      const result = await importFiles(this.folder as unknown as DirHandle, wanted);
+      const result = await importFiles(this.folder, wanted);
       const lines = [`Added ${result.added + result.renamed.length} of ${wanted.length} files.`];
       if (result.unchanged > 0) lines.push(`${result.unchanged} were already here.`);
       if (result.renamed.length > 0) {
