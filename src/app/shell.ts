@@ -175,9 +175,9 @@ export class AppShell {
     this.editor = null;
   }
 
-  private renderLoading(): void {
+  private renderLoading(message = 'Opening workspace…'): void {
     this.clearBoot();
-    this.root.append(el('p', { class: 'mv-shell-loading' }, ['Opening workspace…']));
+    this.root.append(el('p', { class: 'mv-shell-loading', role: 'status' }, [message]));
   }
 
   private renderUnsupported(): void {
@@ -246,7 +246,16 @@ export class AppShell {
     try {
       handle = await pickDirectory();
     } catch (err) {
-      if ((err as Error).name === 'AbortError') return;
+      if ((err as Error).name === 'AbortError') {
+        // A blocked window reports the same error as pressing Cancel, so say what to do in both cases.
+        this.root.querySelector('.mv-open-hint')?.remove();
+        this.root.querySelector('.empty-card')?.append(
+          el('p', { class: 'mv-error-text mv-open-hint', role: 'alert' }, [
+            'No folder was opened. If no window appeared, this browser is blocking it: use browser notes instead.',
+          ]),
+        );
+        return;
+      }
       this.renderEmpty(`Could not open that folder: ${(err as Error).message}`);
       return;
     }
@@ -276,6 +285,8 @@ export class AppShell {
   }
 
   private async mountWorkspace(handle: FileSystemDirectoryHandle, options: { persist: boolean }): Promise<void> {
+    // Every note is read before the sidebar appears, which can take a while.
+    this.renderLoading(`Reading "${handle.name}". A large folder can take a few minutes…`);
     try {
       if (options.persist) await rememberWorkspace(handle);
     } catch (err) {
