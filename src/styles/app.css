@@ -491,7 +491,7 @@ body { overflow: hidden; }
 .mv-dialog-list { margin: 0; padding-left: var(--space-lg); font-size: var(--text-sm); color: var(--color-ink-2); max-height: 8rem; overflow-y: auto; }
 .mv-dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-xs); }
 .mv-transfer-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-.mv-settings-grid { display: grid; gap: var(--space-md); }
+.mv-settings-grid { display: grid; gap: var(--space-md); margin-bottom: var(--space-md); }
 .mv-range-row { display: flex; align-items: center; gap: var(--space-sm); }
 .mv-range { flex: 1 1 auto; accent-color: var(--color-accent); height: 36px; }
 .mv-range-value { min-width: 3.5rem; text-align: right; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }

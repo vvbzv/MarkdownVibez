@@ -1,5 +1,5 @@
 import { el } from './dom';
-import type { CodeFontChoice, Settings, TextFontChoice, ThemeChoice } from './settings';
+import type { CodeFontChoice, PageWidthChoice, Settings, TextFontChoice, ThemeChoice } from './settings';
 
 export interface SettingsDialogOptions {
   settings: Settings;
@@ -93,6 +93,15 @@ export function openSettingsDialog(options: SettingsDialogOptions): Promise<void
       update({ fontSize: size });
     });
 
+    const widthSelect = el('select', { class: 'mv-select', name: 'pageWidth' }, [
+      el('option', { value: 'narrow' }, ['Narrow']),
+      el('option', { value: 'normal' }, ['Normal']),
+      el('option', { value: 'wide' }, ['Wide']),
+      el('option', { value: 'full' }, ['Full window']),
+    ]);
+    widthSelect.value = current.pageWidth;
+    widthSelect.addEventListener('change', () => update({ pageWidth: widthSelect.value as PageWidthChoice }));
+
     const themeSelect = el('select', { class: 'mv-select', name: 'theme' }, [
       el('option', { value: 'system' }, ['Follow system']),
       el('option', { value: 'light' }, ['Light']),
@@ -115,6 +124,10 @@ export function openSettingsDialog(options: SettingsDialogOptions): Promise<void
       el('div', { class: 'mv-field' }, [
         el('label', { class: 'mv-field-label', for: 'mv-font-size' }, ['Text size']),
         el('div', { class: 'mv-range-row' }, [range, rangeValue]),
+      ]),
+      el('label', { class: 'mv-field' }, [
+        el('span', { class: 'mv-field-label' }, ['Page width']),
+        widthSelect,
       ]),
       el('label', { class: 'mv-field' }, [
         el('span', { class: 'mv-field-label' }, ['Theme']),

@@ -2,6 +2,7 @@ export type EditorMode = 'live' | 'source' | 'reading';
 export type ThemeChoice = 'system' | 'light' | 'dark';
 export type TextFontChoice = 'sans' | 'serif' | 'rounded' | 'mono' | 'custom';
 export type CodeFontChoice = 'mono' | 'custom';
+export type PageWidthChoice = 'narrow' | 'normal' | 'wide' | 'full';
 
 export interface Settings {
   textFont: TextFontChoice;
@@ -9,6 +10,7 @@ export interface Settings {
   codeFont: CodeFontChoice;
   customCode: string;
   fontSize: number;
+  pageWidth: PageWidthChoice;
   theme: ThemeChoice;
   mode: EditorMode;
 }
@@ -21,6 +23,7 @@ export const DEFAULT_SETTINGS: Settings = {
   codeFont: 'mono',
   customCode: '',
   fontSize: 17,
+  pageWidth: 'normal',
   theme: 'system',
   mode: 'live',
 };
@@ -30,6 +33,14 @@ const TEXT_STACKS: Record<Exclude<TextFontChoice, 'custom'>, string> = {
   serif: 'ui-serif, Georgia, "Times New Roman", serif',
   rounded: 'ui-rounded, "SF Pro Rounded", system-ui, sans-serif',
   mono: 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
+};
+
+// 100% - 3rem keeps text off the edges when the window is smaller than the chosen width.
+const PAGE_WIDTHS: Record<PageWidthChoice, string> = {
+  narrow: 'min(55ch, 100% - 3rem)',
+  normal: 'min(var(--editor-max), 100% - 3rem)',
+  wide: 'min(110ch, 100% - 3rem)',
+  full: 'calc(100% - 3rem)',
 };
 
 const MONO_STACK = 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
@@ -53,6 +64,7 @@ export function loadSettings(): Settings {
     codeFont: asChoice(obj.codeFont, ['mono', 'custom'] as const, DEFAULT_SETTINGS.codeFont),
     customCode: typeof obj.customCode === 'string' ? obj.customCode : '',
     fontSize: size,
+    pageWidth: asChoice(obj.pageWidth, ['narrow', 'normal', 'wide', 'full'] as const, DEFAULT_SETTINGS.pageWidth),
     theme: asChoice(obj.theme, ['system', 'light', 'dark'] as const, DEFAULT_SETTINGS.theme),
     mode: asChoice(obj.mode, ['live', 'source', 'reading'] as const, DEFAULT_SETTINGS.mode),
   };
@@ -97,4 +109,5 @@ export function applySettings(settings: Settings): void {
       : MONO_STACK;
   root.style.setProperty('--atomic-editor-font-mono', codeFamily);
   root.style.setProperty('--atomic-editor-body-size', `${settings.fontSize / 16}rem`);
+  root.style.setProperty('--atomic-editor-measure', PAGE_WIDTHS[settings.pageWidth]);
 }

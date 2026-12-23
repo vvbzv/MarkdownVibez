@@ -616,6 +616,8 @@ export class AppShell {
         this.settings = next;
         saveSettings(next);
         applySettings(next);
+        // Font and width changes move line wraps, and CodeMirror can't see CSS variables change.
+        this.editor?.view.requestMeasure();
         this.updateThemeButton();
       },
       onClose: () => {
