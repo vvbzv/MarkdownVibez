@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Edit folders of Markdown notes in your browser, offline, with Obsidian-style syntax." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f3" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c2024" />
+    <title>MarkdownVibez</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles/app.css" />
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('mv-settings') || '{}');
+          var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var mode = s.theme === 'light' || s.theme === 'dark' ? s.theme : dark ? 'dark' : 'light';
+          var d = document.documentElement;
+          d.dataset.mode = mode;
+          d.dataset.theme = mode;
+          var sans = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+          var serif = 'ui-serif, Georgia, "Times New Roman", serif';
+          var rounded = 'ui-rounded, "SF Pro Rounded", system-ui, sans-serif';
+          var mono = 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
+          var textStacks = { sans: sans, serif: serif, rounded: rounded, mono: mono };
+          if (typeof s.fontSize === 'number' && s.fontSize >= 12 && s.fontSize <= 28) {
+            d.style.setProperty('--atomic-editor-body-size', s.fontSize / 16 + 'rem');
+          }
+          if (s.textFont) {
+            d.style.setProperty(
+              '--atomic-editor-font',
+              s.textFont === 'custom' && s.customText ? '"' + s.customText + '", ' + sans : textStacks[s.textFont] || sans
+            );
+          }
+          if (s.codeFont) {
+            d.style.setProperty(
+              '--atomic-editor-font-mono',
+              s.codeFont === 'custom' && s.customCode ? '"' + s.customCode + '", ' + mono : mono
+            );
+          }
+        } catch (err) {
+          document.documentElement.dataset.mode = 'light';
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <main class="empty">
+        <div class="empty-card">
+          <svg class="empty-mark" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4.5h9.5L19 9v10.5H5z" /><path d="M14.5 4.5V9H19" /><path d="M8 13h8M8 16h5" /></svg>
+          <h1>MarkdownVibez</h1>
+          <p class="empty-lede">Edit a folder of Markdown notes in place. Saving leaves untouched text exactly as it was.</p>
+          <button class="btn btn-primary" type="button" id="boot-open-folder">Open folder</button>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

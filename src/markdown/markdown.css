@@ -1,0 +1,239 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: Refract · editor widget styles, tokens from src/styles/tokens.css · v2.0.0 */
+/* Hallmark · dismissed 3 · the left rail on callouts and note embeds is Obsidian's own quote convention that users read as a callout, not a card */
+/* MarkdownVibez Obsidian preview styles. All colours come from custom
+ * properties with fallbacks: Atomic's --atomic-editor-* tokens plus the
+ * --mv-callout-<group>-* tokens for callout palettes. */
+
+/* Math */
+.cm-mv-math-inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+.cm-mv-math-block {
+  display: block;
+  padding: 0.6em 0;
+  overflow-x: auto;
+  text-align: center;
+}
+.cm-mv-math-error,
+.cm-mv-mermaid-error {
+  font-family: var(--atomic-editor-font-mono, ui-monospace, monospace);
+  color: var(--atomic-editor-hl-invalid);
+  white-space: pre-wrap;
+}
+.cm-mv-math-source,
+.cm-mv-mermaid-source,
+.cm-mv-html-source,
+.cm-mv-frontmatter,
+.cm-mv-embed-source {
+  font-family: var(--atomic-editor-font-mono, ui-monospace, monospace);
+  color: var(--atomic-editor-fg-muted);
+}
+
+/* Callouts: every line of a callout gets a coloured left rail and tint. */
+.cm-line.cm-mv-callout {
+  padding-left: 1rem;
+  border-left: 3px solid var(--mv-callout-accent, var(--atomic-editor-accent));
+  background: color-mix(in srgb, var(--mv-callout-accent, var(--atomic-editor-accent)) 8%, transparent);
+  color: var(--atomic-editor-fg);
+}
+.cm-line.cm-mv-callout-note {
+  --mv-callout-accent: var(--mv-callout-note-accent);
+}
+.cm-line.cm-mv-callout-summary {
+  --mv-callout-accent: var(--mv-callout-summary-accent);
+}
+.cm-line.cm-mv-callout-info {
+  --mv-callout-accent: var(--mv-callout-info-accent);
+}
+.cm-line.cm-mv-callout-todo {
+  --mv-callout-accent: var(--mv-callout-todo-accent);
+}
+.cm-line.cm-mv-callout-tip {
+  --mv-callout-accent: var(--mv-callout-tip-accent);
+}
+.cm-line.cm-mv-callout-success {
+  --mv-callout-accent: var(--mv-callout-success-accent);
+}
+.cm-line.cm-mv-callout-question {
+  --mv-callout-accent: var(--mv-callout-question-accent);
+}
+.cm-line.cm-mv-callout-warning {
+  --mv-callout-accent: var(--mv-callout-warning-accent);
+}
+.cm-line.cm-mv-callout-failure {
+  --mv-callout-accent: var(--mv-callout-failure-accent);
+}
+.cm-line.cm-mv-callout-danger {
+  --mv-callout-accent: var(--mv-callout-danger-accent);
+}
+.cm-line.cm-mv-callout-bug {
+  --mv-callout-accent: var(--mv-callout-bug-accent);
+}
+.cm-line.cm-mv-callout-example {
+  --mv-callout-accent: var(--mv-callout-example-accent);
+}
+.cm-line.cm-mv-callout-quote {
+  --mv-callout-accent: var(--mv-callout-quote-accent);
+}
+.cm-mv-callout-title {
+  font-weight: 700;
+  color: var(--mv-callout-accent, var(--atomic-editor-accent));
+}
+.cm-mv-callout-marker {
+  color: var(--atomic-editor-fg-faint);
+}
+
+/* Comments: dimmed while editing, hidden by a block widget in Reading Mode. */
+.cm-mv-comment {
+  color: var(--atomic-editor-fg-faint);
+  font-style: italic;
+  opacity: 0.75;
+}
+
+/* Tags */
+.cm-mv-tag {
+  color: var(--atomic-editor-link);
+  background: color-mix(in srgb, var(--atomic-editor-link) 14%, transparent);
+  border-radius: var(--atomic-editor-radius, 4px);
+  padding: 0 0.25em;
+}
+
+/* Footnotes */
+.cm-mv-footnote-ref {
+  color: var(--atomic-editor-link);
+  font-size: 0.75em;
+  vertical-align: super;
+  line-height: 0;
+}
+.cm-mv-footnote-source,
+.cm-line.cm-mv-footnote-def {
+  color: var(--atomic-editor-fg-muted);
+}
+.cm-line.cm-mv-footnote-def {
+  font-size: 0.92em;
+}
+
+/* Embeds */
+.cm-mv-embed-image {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--atomic-editor-radius, 4px);
+}
+.cm-mv-embed-note {
+  display: block;
+  margin: 0.35em 0;
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--atomic-editor-border);
+  border-left: 3px solid var(--atomic-editor-accent);
+  border-radius: var(--atomic-editor-radius, 4px);
+  background: var(--atomic-editor-bg-surface);
+  color: var(--atomic-editor-fg);
+  white-space: pre-wrap;
+  font-size: 0.92em;
+  max-height: 40em;
+  overflow: auto;
+  vertical-align: top;
+}
+.cm-mv-embed-missing {
+  color: var(--atomic-editor-hl-invalid);
+  font-style: italic;
+}
+
+/* Mermaid */
+.cm-mv-mermaid {
+  padding: 0.75em 0;
+  text-align: center;
+  overflow-x: auto;
+}
+.cm-mv-mermaid-svg svg {
+  max-width: 100%;
+  height: auto;
+}
+.cm-mv-mermaid-loading {
+  color: var(--atomic-editor-fg-muted);
+  font-style: italic;
+}
+
+/* Frontmatter properties table */
+.cm-mv-properties {
+  margin: 0.5em 0;
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--atomic-editor-border);
+  border-radius: var(--atomic-editor-radius, 4px);
+  background: var(--atomic-editor-bg-surface);
+  color: var(--atomic-editor-fg);
+  font-size: 0.92em;
+}
+.cm-mv-properties-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.cm-mv-properties-table th,
+.cm-mv-properties-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.2em 0.5em 0.2em 0;
+  border-bottom: 1px solid var(--atomic-editor-border);
+  white-space: pre-wrap;
+}
+.cm-mv-properties-table th {
+  width: 30%;
+  color: var(--atomic-editor-fg-muted);
+  font-weight: 600;
+}
+.cm-mv-properties-error {
+  color: var(--atomic-editor-hl-invalid);
+  font-weight: 600;
+  margin-bottom: 0.35em;
+}
+.cm-mv-properties-raw {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--atomic-editor-font-mono, ui-monospace, monospace);
+  color: var(--atomic-editor-fg-muted);
+}
+
+/* Raw HTML block */
+.cm-mv-html {
+  color: var(--atomic-editor-fg);
+}
+
+/* Code copy button. The opening fence line becomes the positioning context
+ * and the inline widget sits at its right edge with zero layout footprint. */
+.cm-line:has(> .cm-mv-copy) {
+  position: relative;
+}
+.cm-mv-copy {
+  position: absolute;
+  right: 0.4em;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.1em 0.5em;
+  border: 1px solid var(--atomic-editor-border);
+  border-radius: var(--atomic-editor-radius, 4px);
+  background: var(--atomic-editor-bg-surface);
+  /* Always visible, so it works without hover and on touch; ink keeps it at 4.5:1. */
+  color: var(--atomic-editor-fg);
+  font-family: var(--atomic-editor-font, system-ui, sans-serif);
+  font-size: 0.75em;
+  cursor: pointer;
+  z-index: 2;
+}
+.cm-mv-copy:hover {
+  color: var(--atomic-editor-fg);
+  border-color: var(--atomic-editor-accent);
+}
+
+/* Missing labelled wikilinks (Atomic styles unlabelled ones itself). */
+.cm-mv-wikilink-missing {
+  color: var(--atomic-editor-hl-invalid);
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+
+/* Lezer reads the inner `[x]` of `[[x]]` as a link, so Atomic gives wikilinks its external-link icon. Internal links get none. */
+.cm-atomic-link:has(.cm-atomic-wiki-link, .cm-atomic-wiki-link-hidden-syntax, .cm-atomic-wiki-link-active)::after {
+  content: none;
+}

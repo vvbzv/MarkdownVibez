@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-single/
+.omp-sessions/
+SimplyMarkdownEditor/
+._*
+.DS_Store
